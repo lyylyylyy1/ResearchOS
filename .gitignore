@@ -221,3 +221,53 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+config/local.json
+*.pem
+*.key
+
+# Unselected originals, raw exports and local work
+raw/
+private/
+downloads/
+backups/
+*.[pP][dD][fF]
+*.[dD][oO][cC][xX]
+*.[xX][lL][sS][xX]
+*.[xX][lL][sS]
+*.[pP][pP][tT][xX]
+*.[zZ][iI][pP]
+*.parquet
+*.feather
+*.sqlite
+
+# Explicitly selected research originals may be tracked here
+!/materials/originals/**/*.[pP][dD][fF]
+!/materials/originals/**/*.[xX][lL][sS][xX]
+!/materials/originals/**/*.[dD][oO][cC][xX]
+!/materials/originals/**/*.[pP][pP][tT][xX]
+
+# Retained initial planning documents are a small historical exception
+!/archive/initial_plans/**/*.[pP][dD][fF]
+!/archive/initial_plans/**/*.[xX][lL][sS][xX]
+!/archive/initial_plans/**/*.[dD][oO][cC][xX]
+!/archive/initial_plans/**/*.[pP][pP][tT][xX]
+
+# System/editor temporary files
+.DS_Store
+Thumbs.db
+~$*
+*.tmp
+*.log

@@ -1,0 +1,5 @@
+{
+  "local_repo_path": null,
+  "external_materials_root": null,
+  "notes": "本机路径写config/local.json，不提交。external_materials_root仅用于超大或不适合入库原件的本地例外，通常为空；不需要云盘。"
+}

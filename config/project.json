@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "project_name": "ResearchOS",
+  "timezone": "Asia/Shanghai",
+  "start_date": "2026-12-10",
+  "end_date": "2028-12-09",
+  "calendar_days": 731,
+  "average_daily_hours": 6,
+  "weekly_hours": 42,
+  "theory_fraction": 0.5,
+  "nominal_total_hours": 4386,
+  "hours_scope": "outside_work_only",
+  "no_makeup_debt": true,
+  "minimum_remaining_bond_years": 2,
+  "review_offsets_days": [
+    1,
+    3,
+    7,
+    14,
+    30,
+    60,
+    90
+  ],
+  "day_modes_hours": {
+    "recovery": [
+      0,
+      1
+    ],
+    "light": [
+      2
+    ],
+    "standard": [
+      6
+    ],
+    "intensive": [
+      8,
+      9
+    ]
+  },
+  "weekly_topic_hours_initial": {
+    "semiconductor": 14,
+    "nonferrous": 10,
+    "convertible_bonds": 8,
+    "quant": 6,
+    "integration_review": 4
+  },
+  "rule_priority": "latest_explicit_user_instruction_then_verified_records_then_current_plan",
+  "notes": "小时数是容量目标；理论实践按滚动7天核算。同一小时只计一次。数量与公司池按真实进度调整。",
+  "storage_mode": "github_primary"
+}

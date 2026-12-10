@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "document_id": null,
+  "title": null,
+  "original_path": null,
+  "original_sha256": null,
+  "original_url": null,
+  "readable_path": null,
+  "position": {
+    "pdf_page": null,
+    "printed_page_label": null,
+    "section": null
+  },
+  "position_evidence_ref": null,
+  "understanding_status": "unconfirmed",
+  "open_questions": [],
+  "next_step": null,
+  "updated_at": null,
+  "notes": "尚未选定并导入实际共读文件，没有用户确认的阅读位置。文件入库、已读到与独立掌握是不同状态。"
+}

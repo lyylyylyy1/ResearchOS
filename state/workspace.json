@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "integration_status": "local_initialized",
+  "repo_url": "https://github.com/lyylyylyy1/ResearchOS",
+  "repo_url_evidence": "已通过 GitHub API 核验仓库归属、私有可见性及默认分支 main。",
+  "local_repo_path": null,
+  "remote_verified": true,
+  "chatgpt_github_connected": false,
+  "local_codex_setup_verified": true,
+  "last_user_confirmed_study_date": null,
+  "migration_date": "2026-12-10",
+  "notes": "已克隆并配置本地仓库。ChatGPT 仓库访问和共同阅读流程待验证。",
+  "storage_mode": "github_primary",
+  "package_version": "github_v2_20261210",
+  "material_ingestion_verified": false
+}
