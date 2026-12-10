@@ -12,5 +12,6 @@
   "notes": "已克隆并配置本地仓库。ChatGPT 仓库访问和共同阅读流程待验证。",
   "storage_mode": "github_primary",
   "package_version": "github_v2_20261210",
-  "material_ingestion_verified": false
+  "material_ingestion_verified": false,
+  "shared_file_test_path": "state/CHATGPT_SYNC_TEST.md"
 }

@@ -1,10 +1,10 @@
 # ResearchOS：提供给 ChatGPT 与 Codex 的研究上下文
 
-信息筛选基准日：**2026-12-10（北京时间）**。导出时间：`2026-12-10T11:19:05+08:00`。
+信息筛选基准日：**2026-12-10（北京时间）**。导出时间：`2026-12-10T13:33:10+08:00`。
 
 这是文件快照，不表示两个应用自动共享记忆。开始安排任务前，先核对基准日、用户最新反馈及本文所列来源版本。只读到此文件时，不得声称已读取本地原件或 GitHub 的最新内容。
 
-导出前 commit：`c5561be4cb7d64cefe42091c819f4f8b8dc500f3`；分支：`main`；导出前工作区有未提交改动：是。本次导出文件尚未计入该 commit，保存后需由使用者审阅并提交。
+导出前 commit：`b6c2fef341a87b1f63229e794c77a2962aa3c077`；分支：`main`；导出前工作区有未提交改动：是。本次导出文件尚未计入该 commit，保存后需由使用者审阅并提交。
 
 ## 执行约定
 
@@ -29,7 +29,8 @@
   "notes": "已克隆并配置本地仓库。ChatGPT 仓库访问和共同阅读流程待验证。",
   "storage_mode": "github_primary",
   "package_version": "github_v2_20261210",
-  "material_ingestion_verified": false
+  "material_ingestion_verified": false,
+  "shared_file_test_path": "state/CHATGPT_SYNC_TEST.md"
 }
 ```
 
@@ -342,7 +343,7 @@
 | progress/reviews.csv | 61f768418ae342ba470831591de9b8cb9e76d6c0109fca4773bda2dea2078307 |
 | progress/daily_log.csv | d03279adb61e1097db07386092be536bc3533e23e490129e696cc928a2cfaa3f |
 | research/universe.csv | 02f9f2ac35c8dedaaad0e0fcf1e4d82f941b784a2330275a5e8515080addc07b |
-| state/workspace.json | 6ca518a97004716b7215c76cfaec0be3d236f9e80b3244313623da4b6ce91522 |
+| state/workspace.json | 326599827adf27584e198f2e1fd16508fe712e5c36933626c930cc95e7ad8061 |
 | docs/source_index.md | 674d865688fb84ac667d91ad9a7bedb601044053e10b66de8f29a63e46be74c6 |
 | state/current_reading.json | 34401218787b350c26d686118d619d18d7f3f1f530fe9812b9f11503163ab60b |
 
