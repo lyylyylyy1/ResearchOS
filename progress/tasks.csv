@@ -1,5 +1,5 @@
 ﻿task_id,title,status,planned_date,completed_date,evidence_ref,theory_minutes,practice_minutes,topic,topic_budget_hours,source_ref,acceptance_criteria,notes
-R001,半导体工艺与精测业务地图,unconfirmed,2026-12-10,,,180,180,semiconductor,"{""semiconductor"":6}",S15,一页工艺—产品—公司图；5个待核问题,预算与参考日期；实际按可用时间、先修和反馈顺延，不生成补课债。
+R001,半导体工艺与精测业务地图,in_progress,2026-12-10,,handoff/R001_Codex_Handoff_20261210.md | research/semiconductor/jingce/R001_product_map_20261210.md,180,180,semiconductor,"{""semiconductor"":6}",S15,一页工艺—产品—公司图；5个待核问题,预算与参考日期；实际按可用时间、先修和反馈顺延，不生成补课债。2026-12-10 用户独立指出显示收入最大、半导体增速最快、显示毛利额较高，并提出国产替代、竞争格局、资本开支与订单节奏问题，以及价格、结构和成本取证思路。上述判断独立掌握程度：首轮通过、迁移能力待验证。AI已整理产品表、业务图及五个问题，完整产品案例独立复述待确认。毛利率归因讨论可供R003/R013复用。
 R002,合格转债资格、条款与数据字段,planned,2026-12-11,,,180,180,mixed,"{""convertible_bonds"":4,""quant"":2}",S02;S03,先核剩余两年及存续；不合格改公司研究并另选合格券,预算与参考日期；实际按可用时间、先修和反馈顺延，不生成补课债。
 R003,精测三表、偿付与数据复算,planned,2026-12-12,,,180,180,mixed,"{""semiconductor"":2,""convertible_bonds"":2,""quant"":2}",S15,至少5个关键值回到原文，实际和估计分列,预算与参考日期；实际按可用时间、先修和反馈顺延，不生成补课债。
 R004,闭卷诊断与铜链入门,planned,2026-12-13,,,180,180,mixed,"{""integration_review"":3,""nonferrous"":3}",S15,能讲清业务、条款缺口及现金疑点；不自动填写掌握度,预算与参考日期；实际按可用时间、先修和反馈顺延，不生成补课债。

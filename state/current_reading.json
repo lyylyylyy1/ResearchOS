@@ -1,20 +1,22 @@
 {
   "schema_version": 1,
-  "document_id": null,
-  "title": null,
+  "document_id": "S15",
+  "title": "精测电子2025年年度报告",
   "original_path": null,
   "original_sha256": null,
-  "original_url": null,
+  "original_url": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-04-28/62352a01-c62b-4325-9956-5e81275d24df.PDF",
   "readable_path": null,
   "position": {
-    "pdf_page": null,
-    "printed_page_label": null,
-    "section": null
+    "pdf_page": 24,
+    "printed_page_label": "24",
+    "section": "② OCD"
   },
-  "position_evidence_ref": null,
-  "understanding_status": "unconfirmed",
-  "open_questions": [],
-  "next_step": null,
-  "updated_at": null,
-  "notes": "尚未选定并导入实际共读文件，没有用户确认的阅读位置。文件入库、已读到与独立掌握是不同状态。"
+  "position_evidence_ref": "handoff/R001_Codex_Handoff_20261210.md",
+  "understanding_status": "首轮通过、迁移能力待验证（已作答的业务判断）",
+  "open_questions": [
+    "能否用一个实际产品独立串联用途、工艺位置、商业化证据和待核问题？"
+  ],
+  "next_step": "复看综合业务图，选一个产品独立复述，再接续 R002，按当次日期核验具体转债的剩余法定期限、存续与赎回或摘牌状态。",
+  "updated_at": "2026-12-10",
+  "notes": "依据指定阅读任务及用户“我看了一下”的自述定位。未自动检测页码，未确认连续阅读范围。"
 }

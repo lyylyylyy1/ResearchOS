@@ -1,10 +1,10 @@
 # ResearchOS：提供给 ChatGPT 与 Codex 的研究上下文
 
-信息筛选基准日：**2026-12-10（北京时间）**。导出时间：`2026-12-10T13:33:10+08:00`。
+信息筛选基准日：**2026-12-10（北京时间）**。导出时间：`2026-12-10T23:32:06+08:00`。
 
 这是文件快照，不表示两个应用自动共享记忆。开始安排任务前，先核对基准日、用户最新反馈及本文所列来源版本。只读到此文件时，不得声称已读取本地原件或 GitHub 的最新内容。
 
-导出前 commit：`b6c2fef341a87b1f63229e794c77a2962aa3c077`；分支：`main`；导出前工作区有未提交改动：是。本次导出文件尚未计入该 commit，保存后需由使用者审阅并提交。
+导出前 commit：`657c955556ce1f5072b98de2f25047e2231e5b43`；分支：`main`；导出前工作区有未提交改动：是。本次导出文件尚未计入该 commit，保存后需由使用者审阅并提交。
 
 ## 执行约定
 
@@ -24,7 +24,7 @@
   "remote_verified": true,
   "chatgpt_github_connected": false,
   "local_codex_setup_verified": true,
-  "last_user_confirmed_study_date": null,
+  "last_user_confirmed_study_date": "2026-12-10",
   "migration_date": "2026-12-10",
   "notes": "已克隆并配置本地仓库。ChatGPT 仓库访问和共同阅读流程待验证。",
   "storage_mode": "github_primary",
@@ -41,23 +41,25 @@
 ```json
 {
   "schema_version": 1,
-  "document_id": null,
-  "title": null,
+  "document_id": "S15",
+  "title": "精测电子2025年年度报告",
   "original_path": null,
   "original_sha256": null,
-  "original_url": null,
+  "original_url": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-04-28/62352a01-c62b-4325-9956-5e81275d24df.PDF",
   "readable_path": null,
   "position": {
-    "pdf_page": null,
-    "printed_page_label": null,
-    "section": null
+    "pdf_page": 24,
+    "printed_page_label": "24",
+    "section": "② OCD"
   },
-  "position_evidence_ref": null,
-  "understanding_status": "unconfirmed",
-  "open_questions": [],
-  "next_step": null,
-  "updated_at": null,
-  "notes": "尚未选定并导入实际共读文件，没有用户确认的阅读位置。文件入库、已读到与独立掌握是不同状态。"
+  "position_evidence_ref": "handoff/R001_Codex_Handoff_20261210.md",
+  "understanding_status": "首轮通过、迁移能力待验证（已作答的业务判断）",
+  "open_questions": [
+    "能否用一个实际产品独立串联用途、工艺位置、商业化证据和待核问题？"
+  ],
+  "next_step": "复看综合业务图，选一个产品独立复述，再接续 R002，按当次日期核验具体转债的剩余法定期限、存续与赎回或摘牌状态。",
+  "updated_at": "2026-12-10",
+  "notes": "依据指定阅读任务及用户“我看了一下”的自述定位。未自动检测页码，未确认连续阅读范围。"
 }
 ```
 
@@ -138,7 +140,7 @@
 
 | ID | 计划日 | 任务 | 状态 | 说明 |
 | --- | --- | --- | --- | --- |
-| R001 | 2026-12-10 | 半导体工艺与精测业务地图 | unconfirmed | 预算与参考日期；实际按可用时间、先修和反馈顺延，不生成补课债。 |
+| R001 | 2026-12-10 | 半导体工艺与精测业务地图 | in_progress | 预算与参考日期；实际按可用时间、先修和反馈顺延，不生成补课债。2026-12-10 用户独立指出显示收入最大、半导体增速最快、显示毛利额较高，并提出国产替代、竞争格局、资本开支与订单节奏问题，以及价格、结构和成本取证思路。上述判断独立掌握程度：首轮通过、迁移能力待验证。AI已整理产品表、业务图及五个问题，完整产品案例独立复述待确认。毛利率归因讨论可供R003/R013复用。 |
 | R002 | 2026-12-11 | 合格转债资格、条款与数据字段 | planned | 预算与参考日期；实际按可用时间、先修和反馈顺延，不生成补课债。 |
 | R003 | 2026-12-12 | 精测三表、偿付与数据复算 | planned | 预算与参考日期；实际按可用时间、先修和反馈顺延，不生成补课债。 |
 | R004 | 2026-12-13 | 闭卷诊断与铜链入门 | planned | 预算与参考日期；实际按可用时间、先修和反馈顺延，不生成补课债。 |
@@ -339,13 +341,13 @@
 | config/project.json | 97a107eda8d8c05e2f35cdf033c8d4e9fe0e8d6f703931f9864b46cc36955a1f |
 | plans/master_plan.md | 6ca62bf039dc9fc2853b591904ee8ff3bded0c3fb032131df59786595b58a52a |
 | plans/current_week.md | 3e83e79d864ede84d05196574940e17dd22dc37ffed371815aadb37a9c2161ce |
-| progress/tasks.csv | afa5ac4dff33a8fac53b959d2db2c5b3ff493cd044f878cbb161251abacae8a5 |
+| progress/tasks.csv | 3edbfcd566eb6c8d32509256f6637bac1a56ec97134ba5e748e49c55df67d393 |
 | progress/reviews.csv | 61f768418ae342ba470831591de9b8cb9e76d6c0109fca4773bda2dea2078307 |
 | progress/daily_log.csv | d03279adb61e1097db07386092be536bc3533e23e490129e696cc928a2cfaa3f |
 | research/universe.csv | 02f9f2ac35c8dedaaad0e0fcf1e4d82f941b784a2330275a5e8515080addc07b |
-| state/workspace.json | 326599827adf27584e198f2e1fd16508fe712e5c36933626c930cc95e7ad8061 |
+| state/workspace.json | 29fb9fb2e8c3bad2e6665c7ad80c4c0b7d91e88cd1f0d2bd6eabe406d846ef21 |
 | docs/source_index.md | 674d865688fb84ac667d91ad9a7bedb601044053e10b66de8f29a63e46be74c6 |
-| state/current_reading.json | 34401218787b350c26d686118d619d18d7f3f1f530fe9812b9f11503163ab60b |
+| state/current_reading.json | bebbaac31c73690953864590a09fcfaa86eafa9da94a7d4f5b64d534bfb42828 |
 
 更新流程：先确认实际反馈与原始证据 → 修改对应源文件 → validate → export-context → 审阅差异 → 在已确认的私有仓库提交。此工具只导出文件，不提交或推送，也不会自动同步至另一应用。
 

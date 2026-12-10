@@ -7,7 +7,7 @@
   "remote_verified": true,
   "chatgpt_github_connected": false,
   "local_codex_setup_verified": true,
-  "last_user_confirmed_study_date": null,
+  "last_user_confirmed_study_date": "2026-12-10",
   "migration_date": "2026-12-10",
   "notes": "已克隆并配置本地仓库。ChatGPT 仓库访问和共同阅读流程待验证。",
   "storage_mode": "github_primary",
