@@ -14,4 +14,4 @@ tasks.csv 的 theory_minutes / practice_minutes 只是计划预算。实际时�
 
 证据引用建议为相对路径，例如 evidence/2026-12-11_feedback.md 或 research/companies/300567/brief_v1.md。用户自报与成果核验分别写清，脚本只能检查记录结构，不能证明研究结论正确。
 
-可选topic列记录同一时段的主方向（semiconductor / nonferrous / convertible_bonds / quant / integration_review）；它与category理论/实践是两维标签，不能重复计时。tasks的topic_budget_hours同样只是计划，不算实际完成。
+可选topic列记录同一时段的主方向（semiconductor / nonferrous / convertible_bonds）；它与category理论/实践是两维标签，不能重复计时。tasks的topic_budget_hours同样只是计划，不算实际完成。

@@ -1,7 +1,7 @@
 ﻿company_id,company_name,industry,bond_code,bond_name,maturity_date,bond_status,eligibility_as_of,eligibility_status,source_ref,notes
 300567,精测电子,半导体量检测及其他业务,123176,精测转2,2029-03-01,unknown,2026-12-10,needs_verification,S02;S03;S15,主案例候选；启动券课前核截至研究日最新赎回/上市状态
 688605,先锋精科,半导体设备精密零部件,118076,先锋转债,2032-08-05,unknown,2026-12-10,needs_verification,S05;S16,设备零件遇到即学；期限来源是旧计划已定位公告，当前状态仍需复核
-300655,晶瑞电材,半导体材料及其他电子材料,123124,晶瑞转2,2027-08-15,unknown,2026-12-10,excluded_short_maturity,S01;S08;S09;S10,截至2026-12-10剩余不足两年；保留公司产业研究，剔除本券专课
+300655,晶瑞电材,半导体材料及其他电子材料,123124,晶瑞转2,2027-08-15,unknown,2026-12-10,excluded_short_maturity,S01;S08;S09;S10,历史快照：截至2026-12-10按当时两年规则筛选；保留公司产业研究，剔除本券专课
 688012,中微公司,半导体设备,,,,unknown,,company_only,,关键产业参照；是否有适用转债未在本次核验，公司研究不依赖此条件
 002371,北方华创,半导体设备,,,,unknown,,company_only,,关键产业参照；资料待补，不把company_only解释成已核验无任何债券
 603979,金诚信,矿山服务与铜资源开发,113699,金25转债,,unknown,2026-12-10,needs_verification,S04;S14,期限尚待募集文件提取；不能与旧金诚转债113615混用

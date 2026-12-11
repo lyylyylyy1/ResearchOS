@@ -24,7 +24,7 @@ class RecordBehaviorTests(unittest.TestCase):
             (self.root / rel).parent.mkdir(parents=True, exist_ok=True)
         self.write("config/project.json", json.dumps({
             "schema_version": 1, "timezone": "Asia/Shanghai",
-            "start_date": "2026-12-10", "end_date": "2028-12-09",
+            "start_date": "2026-12-10", "end_date": "2027-12-09",
             "average_daily_hours": 6, "weekly_hours": 42, "theory_fraction": 0.5,
             "review_offsets_days": [1, 3, 7, 14, 30, 60, 90],
         }))
@@ -107,10 +107,10 @@ class RecordBehaviorTests(unittest.TestCase):
             "eligibility_as_of": "2026-12-10", "eligibility_status": "eligible",
             "source_ref": "纯测试记录，不是真实证券",
         }
-        self.csv("research/universe.csv", [{**common, "maturity_date": "2028-12-10"}])
+        self.csv("research/universe.csv", [{**common, "maturity_date": "2027-12-11"}])
         self.assertEqual(self.records().errors, [])
-        self.csv("research/universe.csv", [{**common, "maturity_date": "2028-12-09"}])
-        self.assertTrue(any("两个日历年" in x for x in self.records().errors))
+        self.csv("research/universe.csv", [{**common, "maturity_date": "2027-12-10"}])
+        self.assertTrue(any("一个日历年" in x for x in self.records().errors))
         self.assertEqual(MODULE.add_years(date(2028, 2, 29), 2), date(2030, 2, 28))
 
     def test_export_writes_only_context_and_does_not_claim_completion(self):
@@ -127,7 +127,7 @@ class RecordBehaviorTests(unittest.TestCase):
         self.assertIn("尚无完成确认记录", context)
         self.assertIn("https://example.invalid/test-source.pdf", context)
         self.assertIn("docs/source_index.md", context)
-        self.assertEqual(len(MODULE.SOURCES), 10)
+        self.assertIn("research/coverage/bonds.csv", MODULE.SOURCES)
 
     def test_current_reading_requires_evidence_and_exports_separately(self):
         reading = json.loads((self.root / "state/current_reading.json").read_text(encoding="utf-8"))

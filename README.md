@@ -6,7 +6,7 @@
 
 | 内容 | 正式来源 |
 |---|---|
-| 规则、两年及当前计划 | config/project.json、plans/ |
+| 规则、一年及当前计划 | config/project.json、plans/ |
 | 任务、实际用时、到期复习 | progress/tasks.csv、daily_log.csv、reviews.csv |
 | 当前精选原件与可读副本 | materials/originals/、materials/readable/ |
 | 资料身份与当前阅读位置 | materials/index.csv、state/current_reading.json |
@@ -42,3 +42,5 @@ python scripts/researchos.py export-context
 5. ChatGPT下一次按需重读最新记录；读不到时明确版本未知。
 
 已有部署升级时，只导入缺失文件并合并schema，保护实际进度。历史旧计划在archive/initial_plans/20261210，不与当前计划并行执行。迁移区别见docs/migration_notes.md；每日任务接续见docs/automation_status.md。
+
+年度与季度、12个月路线见 plans/master_plan.md；逐日队列见 plans/current_week.md；三类台账见 research/coverage/。

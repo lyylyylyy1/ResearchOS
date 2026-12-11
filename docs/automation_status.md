@@ -19,3 +19,7 @@ GitHub仓库 https://github.com/lyylyylyy1/ResearchOS 作为计划中的统一�
 2026-12-10已成功更新同一任务的资料规则；回执更新时间为2026-12-10T03:05:34.971860+00:00（北京时间11:05）。已核对schedule与default_timezone保持原值，只修改prompt。新的内容采用GitHub统一入口、精测主候选及晶瑞转2排除规则。
 
 GitHub尚未实际连通时，任务可读取2026-12-10初始快照ResearchOS_GitHub_Context_20261210.md，文件ID：libfile_fde3_f-eff7b8407f8881919b5cbe76cca6ea11_4a6b93f8c5a08191b0b94756d9ec3954。该快照不是实时仓库状态；更新的真实用户反馈或新快照优先。任务prompt更新成功不代表仓库访问、原件解析或自动回写已经成功。
+
+## 2026-12-11 接续依据
+
+新版每日任务以 plans/current_week.md 和 progress/tasks.csv 为准。旧快照仅供追溯，不得据此排课。云端定时任务是否已读取本次版本，需由实际运行回执确认。

@@ -22,8 +22,13 @@ SOURCES = (
     "progress/tasks.csv", "progress/reviews.csv", "progress/daily_log.csv",
     "research/universe.csv", "state/workspace.json", "docs/source_index.md",
     "state/current_reading.json",
+    "research/coverage/bonds.csv", "research/coverage/issuers.csv", "research/coverage/companies.csv",
 )
 CSV_FIELDS = {
+    "research/coverage/bonds.csv": {'as_of', 'balance_yi', 'code', 'eligibility', 'evidence', 'issuer', 'maturity', 'name', 'source', 'status', 'stock_name', '估值比较', '信用偿付', '条款及事件', '结论与跟踪'},
+    "research/coverage/issuers.csv": {'bonds', 'chain', 'eligibility', 'evidence', 'industry', 'issuer', 'status', 'stock_code', '三年及最新一期财务', '主业与同业', '债务与现金流', '条款与风险'},
+    "research/coverage/companies.csv": {'chain', 'code', 'company', 'evidence', 'priority', 'reason', 'segment', 'source', 'status', '上下游', '交付及答辩索引', '产品技术资源', '定位', '竞争', '经营产能', '财务质量', '逻辑风险', '预测'},
+
     "progress/tasks.csv": {"task_id", "title", "status", "planned_date", "completed_date", "evidence_ref"},
     "progress/reviews.csv": {"review_id", "question", "status", "learned_date", "last_review_date", "mastery_level", "due_date", "evidence_ref"},
     "progress/daily_log.csv": {"session_id", "date", "start_time", "end_time", "category", "minutes", "task_ids", "evidence_ref", "notes"},
@@ -314,14 +319,39 @@ class Records:
             if status == "eligible":
                 if bond_status != "active":
                     self.error(label, "eligible 要求 bond_status=active，未知状态不得视为存续")
-                if maturity and checked and maturity < add_years(checked, 2):
-                    self.error(label, "筛选当日剩余法定期限少于两个日历年")
-                if maturity and maturity < add_years(self.as_of, 2):
-                    self.error(label, "截至核验日已不足两个日历年，须先更新券池状态")
+                if maturity and checked and maturity <= add_years(checked, 1):
+                    self.error(label, "筛选当日剩余法定期限不超过一个日历年")
+                if maturity and maturity <= add_years(self.as_of, 1):
+                    self.error(label, "截至核验日已不超过一个日历年，须先更新券池状态")
                 if checked and checked < self.as_of:
                     self.warnings.append(f"{label}: 状态依据截至 {checked}，使用前应复核最新赎回/摘牌等公告。")
-            if status == "excluded_short_maturity" and maturity and checked and maturity >= add_years(checked, 2):
+            if status == "excluded_short_maturity" and maturity and checked and maturity > add_years(checked, 1):
                 self.error(label, "excluded_short_maturity 与筛选当日的到期日不符")
+        if self.errors:
+            return self
+        bonds = self.rows.get("research/coverage/bonds.csv", [])
+        issuers = self.rows.get("research/coverage/issuers.csv", [])
+        companies = self.rows.get("research/coverage/companies.csv", [])
+        self.unique(bonds, "code", "coverage/bonds")
+        self.unique(issuers, "issuer", "coverage/issuers")
+        links = {}
+        for row in bonds:
+            links.setdefault(row["issuer"], set()).add(row["code"])
+            if row["eligibility"] == "合格":
+                audit = self.day(row["as_of"], row["code"], True)
+                maturity = self.day(row["maturity"], row["code"], True)
+                if audit and maturity and maturity <= add_years(audit, 1):
+                    self.error(row["code"], "审计日剩余期限须严格超过一年")
+        if links != {r["issuer"]: set(r["bonds"].split("|")) for r in issuers}:
+            self.error("coverage", "逐券与发行人清单不一致")
+        if len(companies) != len({(r["chain"], r["code"]) for r in companies}):
+            self.error("coverage", "同链公司重复")
+        for group, required in ((companies, ("定位", "产品技术资源", "上下游", "竞争", "经营产能", "财务质量", "预测", "逻辑风险", "交付及答辩索引")),
+                                (bonds, ("条款及事件", "信用偿付", "估值比较", "结论与跟踪")),
+                                (issuers, ("主业与同业", "三年及最新一期财务", "债务与现金流", "条款与风险"))):
+            for row in group:
+                if row["status"] == "已完成" and (row.get("eligibility") == "待核实" or not all(clean(row[k]) for k in (*required, "evidence"))):
+                    self.error("coverage", "缺少研究模块或完成证据")
         return self
 
     def rolling_hours(self):
@@ -376,7 +406,7 @@ def render_context(records):
         git_state(r.root), "",
         "## 执行约定", "",
         "工作外学习平均每天 6 小时，每周目标 42 小时；理论/实践按滚动一周约各 21 小时。支持轻量日、恢复日和强化日；未完成时缩减范围或重排，不制造补课债务。一个时段只归一个类别。", "",
-        "完成状态、实际用时、掌握度和复习日期均以用户反馈或可核验成果为依据。计划下发不等于完成。剩余法定期限少于两个日历年的债券不安排债券专项学习；其发行人及没有转债的关键公司，仍可按产业链问题立即开展公司研究。", "",
+        "完成状态、实际用时、掌握度和复习日期均以用户反馈或可核验成果为依据。计划下发不等于完成。剩余法定期限不超过一个日历年的债券不安排债券专项学习；其发行人及没有转债的关键公司，仍可按产业链问题立即开展公司研究。", "",
         "## 集成状态", "", "```json", json.dumps(r.workspace, ensure_ascii=False, indent=2), "```", "",
         "## 当前阅读对象与位置", "",
         "阅读位置按真实反馈记录，不代表已理解或掌握。原件和可读副本应核对同一 SHA-256 及版本；本文不嵌入材料全文，需另读 materials/index.csv 和对应材料。", "",
@@ -387,6 +417,16 @@ def render_context(records):
         "## 当前周计划（原文）", "", r.texts.get("plans/current_week.md", "").strip(), "",
         "## 最近已确认完成", "",
     ]
+    overview = []
+    for file, label in (("bonds", "转债"), ("issuers", "发行人")):
+        rows = r.rows.get(f"research/coverage/{file}.csv", [])
+        eligible = [row for row in rows if row["eligibility"] == "合格"]
+        overview.append([label, str(sum(row["status"] == "已完成" for row in eligible)), str(len(eligible)), str(len(rows) - len(eligible))])
+    for chain in ("半导体", "有色"):
+        focus = [row for row in r.rows.get("research/coverage/companies.csv", []) if row["chain"] == chain and row["priority"] == "重点"]
+        overview.append([chain + "重点", str(sum(row["status"] == "已完成" for row in focus)), str(len(focus)), "—"])
+    lines[-2:] = ["## 覆盖率台账", "", table(["范围", "已完成", "合格或重点", "资格待核"], overview),
+                  "", "完整未完成清单与快照依据见 research/coverage/ 三表及 README。", "", "## 最近已确认完成", ""]
     completed = sorted(
         [x for x in r.rows.get("progress/tasks.csv", []) if x.get("status") == "completed"],
         key=lambda x: x.get("completed_date", ""), reverse=True,
@@ -405,7 +445,7 @@ def render_context(records):
     reviews = r.rows.get("progress/reviews.csv", [])
     due = [x for x in reviews if x.get("status") == "active" and clean(x.get("due_date")) and date.fromisoformat(x["due_date"]) <= r.as_of]
     lines.append(f"已登记的到期复习：{len(due)} 项。候选知识和待基线诊断项不算到期复习。")
-    lines.extend(["", table(["ID", "问题", "状态", "实际学习日", "最近测试日", "掌握度", "下次日期", "证据"], [[x.get(k, "") for k in ("review_id", "question", "status", "learned_date", "last_review_date", "mastery_level", "due_date", "evidence_ref")] for x in reviews]) if reviews else "尚未登记复习项目。", "", "## 公司与转债候选池", ""])
+    lines.extend(["", table(["ID", "问题", "状态", "实际学习日", "最近测试日", "掌握度", "下次日期", "证据"], [[x.get(k, "") for k in ("review_id", "question", "status", "learned_date", "last_review_date", "mastery_level", "due_date", "evidence_ref")] for x in reviews]) if reviews else "尚未登记复习项目。", "", "## 历史教学候选（筛选日期见各行，全市场台账另列）", ""])
     universe = r.rows.get("research/universe.csv", [])
     lines.append(table(["公司", "行业", "债券代码", "到期日", "债券状态", "筛选日", "资格", "来源", "说明"], [[x.get(k, "") for k in ("company_name", "industry", "bond_code", "maturity_date", "bond_status", "eligibility_as_of", "eligibility_status", "source_ref", "notes")] for x in universe]) if universe else "尚未登记研究对象。")
     lines.extend(["", "## 总计划（包含月度表，原文）", "", r.texts.get("plans/master_plan.md", "").strip(), "", "## 导出时的核验提示", ""])
