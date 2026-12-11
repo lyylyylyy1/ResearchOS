@@ -1,10 +1,10 @@
 # ResearchOS：提供给 ChatGPT 与 Codex 的研究上下文
 
-信息筛选基准日：**2026-12-11（北京时间）**。导出时间：`2026-12-11T15:50:13+08:00`。
+信息筛选基准日：**2026-12-11（北京时间）**。导出时间：`2026-12-11T16:33:46+08:00`。
 
 这是文件快照，不表示两个应用自动共享记忆。开始安排任务前，先核对基准日、用户最新反馈及本文所列来源版本。只读到此文件时，不得声称已读取本地原件或 GitHub 的最新内容。
 
-导出前 commit：`6ab70118adc9bd9daafcb3d47f4255bbbf22f6e1`；分支：`main`；导出前工作区有未提交改动：是。本次导出文件尚未计入该 commit，保存后需由使用者审阅并提交。
+导出前 commit：`a56d51549bb17e424d1800f8b4c9d152f0f8984e`；分支：`main`；导出前工作区有未提交改动：是。本次导出文件尚未计入该 commit，保存后需由使用者审阅并提交。
 
 ## 执行约定
 
@@ -139,7 +139,7 @@
 
 | 实际完成日 | ID | 任务 | 证据 |
 | --- | --- | --- | --- |
-| 2026-12-10 | R001 | 半导体工艺与精测业务地图 | handoff/R001_Codex_Handoff_20261210.md \| research/semiconductor/jingce/R001_product_map_20261210.md \| handoff/R001_final_answers_20261210.md |
+| 2026-12-10 | R001 | 半导体工艺与精测业务地图 | handoff/R001_Codex_Handoff_20261210.md \| research/semiconductor/jingce/R001_product_map_20261210.md \| handoff/R001_final_answers_20261210.md \| handoff/R001_Final_QA_20261210.md |
 
 ## 待处理任务
 
@@ -166,7 +166,7 @@
 | ID | 问题 | 状态 | 实际学习日 | 最近测试日 | 掌握度 | 下次日期 | 证据 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | K000 | 单工序、复合、级进模有何区别，技术优势怎样转成利润？ | baseline_needed | — | — | — | — | — |
-| K001 | 量检测如何服务不同制造工序？前道成熟度应按什么证据区分？ | active | 2026-12-10 | — | — | 2026-12-11 | handoff/R001_final_answers_20261210.md |
+| K001 | 量检测如何服务不同制造工序？前道成熟度应按什么证据区分？ | active | 2026-12-10 | — | — | 2026-12-11 | handoff/R001_final_answers_20261210.md \| handoff/R001_Final_QA_20261210.md |
 | K002 | 分产品收入与分行业收入为何不能直接相加？ | candidate | — | — | — | — | — |
 | K003 | 转股、赎回、回售、下修分别是谁的权利？ | candidate | — | — | — | — | — |
 | K004 | 剩余法定期限严格大于一年筛选与实际存续/已宣布强赎应怎样分别核验？ | candidate | — | — | — | — | — |
@@ -175,8 +175,8 @@
 | K007 | 铜矿、矿服和铜加工的盈利驱动有何不同？ | candidate | — | — | — | — | — |
 | K008 | 规划产能、设计产能与有效产出有何不同？ | candidate | — | — | — | — | — |
 | K010 | 高纯化学品和光刻胶各用于哪些工序？ | candidate | — | — | — | — | — |
-| K011 | 国产设备的认证、复购和外部供应风险如何区分？ | active | 2026-12-10 | — | — | 2026-12-11 | handoff/R001_final_answers_20261210.md |
-| K012 | 资本开支如何经产品竞争力、订单和验收传至盈利与回款？ | active | 2026-12-10 | — | — | 2026-12-11 | handoff/R001_final_answers_20261210.md |
+| K011 | 国产设备的认证、复购和外部供应风险如何区分？ | active | 2026-12-10 | — | — | 2026-12-11 | handoff/R001_final_answers_20261210.md \| handoff/R001_Final_QA_20261210.md |
+| K012 | 资本开支如何经产品竞争力、订单和验收传至盈利与回款？ | active | 2026-12-10 | — | — | 2026-12-11 | handoff/R001_final_answers_20261210.md \| handoff/R001_Final_QA_20261210.md |
 
 ## 历史教学候选（筛选日期见各行，全市场台账另列）
 
@@ -747,8 +747,8 @@ R001 已有产品表、业务图、五问及答题，可复用于精测模块1�
 | plans/master_plan.md | f95382368a108c4a9945b81f4a0d558bb96534de4fb4dfba322ac674b1b3dd14 |
 | plans/current_week.md | b4d26b1f3324e6c4ce35fbdcdbc0a143e968056d23d682500390f0f00eecb9b7 |
 | plans/execution.md | d49429d087ad01a220119fba05de80114e1638e92fa68a89268f37900a2c61a9 |
-| progress/tasks.csv | 8f96977accb65798b845dc378f9ea031c9e632a4dbdcc764bc570fff4678be3b |
-| progress/reviews.csv | 9c44eddfc21eaaafb8f59856379a480a09599e23977be35cdaf3dd7ef8793764 |
+| progress/tasks.csv | 3291d0ba9576675df16641e5a21815820658cc540ae4a629bb399728b3cda4a4 |
+| progress/reviews.csv | 0461610bc8231cc1daf10dd612e65f5e7a8ad2fd0d8f4303407379305547a445 |
 | progress/daily_log.csv | d03279adb61e1097db07386092be536bc3533e23e490129e696cc928a2cfaa3f |
 | research/universe.csv | d758b68e367d10338a4de43e83b0bcd1526a8820d904c8f1e0a8aab21c7978ef |
 | state/workspace.json | 29fb9fb2e8c3bad2e6665c7ad80c4c0b7d91e88cd1f0d2bd6eabe406d846ef21 |
