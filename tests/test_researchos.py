@@ -38,6 +38,7 @@ class RecordBehaviorTests(unittest.TestCase):
             "open_questions": [], "next_step": None, "updated_at": None,
             "notes": "尚未选定实际学习文件；不能推定已读。",
         }, ensure_ascii=False))
+        self.write("plans/execution.md", "# 年度执行排程")
         self.write("plans/master_plan.md", "# 总计划\n\n测试月度表\n")
         self.write("plans/current_week.md", "# 本周\n\n尚未确认完成。\n")
         self.write("docs/source_index.md", "# 原始资料索引\n\nS15 测试资料：https://example.invalid/test-source.pdf\n")

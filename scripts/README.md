@@ -33,7 +33,7 @@ python /path/to/ResearchOS/scripts/researchos.py --root /path/to/ResearchOS vali
 
 出现结构错误时返回退出码 1，并停止导出。警告仍允许导出，例如用户只报告总用时、公告状态不是核验当天、尚未确定复习日期。工具不会提交 Git、推送、连接云盘、下载公告、标记任务完成或生成复习日期。
 
-输出快照包含完整月度总计划、当前周计划、未完成任务、最近 14 项有证据的已完成任务及最后实际完成日、复习与基线诊断、公司候选池、滚动七日的**已记录**用时、导出时间、当前阅读对象和真实位置、Git 状态及十个源文件的 SHA-256。末尾附原始资料索引全文，单独收到快照的 ChatGPT 也可找到资料编号对应的 URL。没有完成记录时明确写“尚无完成确认”；没有实际日志时显示“已记录 0”，并明确记录不足，两者都不能当作实际没学习。Git 信息是导出前状态，本次导出尚未包含在旧提交中；只有 Git 根目录与本 ResearchOS 根目录相同才引用该提交，不使用父目录仓库信息。
+输出快照包含完整月度总计划、当前周计划、未完成任务、最近 14 项有证据的已完成任务及最后实际完成日、复习与基线诊断、公司候选池、滚动七日的**已记录**用时、导出时间、当前阅读对象和真实位置、Git 状态及各源文件的 SHA-256。末尾附原始资料索引全文，单独收到快照的 ChatGPT 也可找到资料编号对应的 URL。没有完成记录时明确写“尚无完成确认”；没有实际日志时显示“已记录 0”，并明确记录不足，两者都不能当作实际没学习。Git 信息是导出前状态，本次导出尚未包含在旧提交中；只有 Git 根目录与本 ResearchOS 根目录相同才引用该提交，不使用父目录仓库信息。
 
 ## 源文件与字段
 
@@ -42,7 +42,7 @@ python /path/to/ResearchOS/scripts/researchos.py --root /path/to/ResearchOS vali
 | 文件 | 必需内容 |
 |---|---|
 | `config/project.json` | `schema_version: 1`、`timezone: "Asia/Shanghai"`、`start_date`、`end_date`。目标字段为 `average_daily_hours: 6`、`weekly_hours: 42`、`theory_fraction: 0.5`；`review_offsets_days` 为递增去重的正整数数组。 |
-| `plans/master_plan.md` | 总计划原文，包括 24 个月规划。 |
+| `plans/master_plan.md` | 总计划原文，包括 12 个月规划。 |
 | `plans/current_week.md` | 当前周安排原文，计划与实际完成需明确区分。 |
 | `progress/tasks.csv` | `task_id,title,status,planned_date,completed_date,evidence_ref`；可选 `theory_minutes,practice_minutes,notes`。 |
 | `progress/reviews.csv` | `review_id,question,status,learned_date,last_review_date,mastery_level,due_date,evidence_ref`；可选 `notes`。 |
@@ -83,7 +83,7 @@ python /path/to/ResearchOS/scripts/researchos.py --root /path/to/ResearchOS vali
 
 `eligibility_status` 只能是 `eligible`、`excluded_short_maturity`、`company_only`、`needs_verification`。`bond_status` 只能是 `unknown`、`active`、`redeemed`、`delisted`、`excluded`。
 
-`eligible` 必须有具体债券代码、法定到期日、资格核验日期、来源，且状态为 `active`。筛选日及本次核验日距离到期日都须至少两个**日历年**；闰日周年按非闰年 2 月 28 日处理，不用固定 730 天替代。历史记录已过期限门槛时，先更新候选池；公司研究仍可继续。
+`eligible` 必须有具体债券代码、法定到期日、资格核验日期、来源，且状态为 `active`。当前资格由 research/coverage/bonds.csv 维护，法定到期日须严格晚于研究日一周年；闰日周年按非闰年 2 月 28 日处理。research/universe.csv 只保留历史教学快照；公司研究仍可继续。
 
 工具不会根据到期日判断债券是否真实存续，也不会核验是否已公告提前赎回。只有最新公告和证券资料足够时，才能把 `needs_verification` 改为 `eligible`。
 

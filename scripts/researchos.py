@@ -18,7 +18,7 @@ from pathlib import Path
 
 SHANGHAI = timezone(timedelta(hours=8), name="Asia/Shanghai")
 SOURCES = (
-    "config/project.json", "plans/master_plan.md", "plans/current_week.md",
+    "config/project.json", "plans/master_plan.md", "plans/current_week.md", "plans/execution.md",
     "progress/tasks.csv", "progress/reviews.csv", "progress/daily_log.csv",
     "research/universe.csv", "state/workspace.json", "docs/source_index.md",
     "state/current_reading.json",
@@ -27,7 +27,7 @@ SOURCES = (
 CSV_FIELDS = {
     "research/coverage/bonds.csv": {'as_of', 'balance_yi', 'code', 'eligibility', 'evidence', 'issuer', 'maturity', 'name', 'source', 'status', 'stock_name', '估值比较', '信用偿付', '条款及事件', '结论与跟踪'},
     "research/coverage/issuers.csv": {'bonds', 'chain', 'eligibility', 'evidence', 'industry', 'issuer', 'status', 'stock_code', '三年及最新一期财务', '主业与同业', '债务与现金流', '条款与风险'},
-    "research/coverage/companies.csv": {'chain', 'code', 'company', 'evidence', 'priority', 'reason', 'segment', 'source', 'status', '上下游', '交付及答辩索引', '产品技术资源', '定位', '竞争', '经营产能', '财务质量', '逻辑风险', '预测'},
+    "research/coverage/companies.csv": {'chain', 'code', 'company', 'evidence', 'priority', 'annual_scope', 'delivery_month', 'reason', 'segment', 'source', 'status', '上下游', '交付及答辩索引', '产品技术资源', '定位', '竞争', '经营产能', '财务质量', '逻辑风险', '预测'},
 
     "progress/tasks.csv": {"task_id", "title", "status", "planned_date", "completed_date", "evidence_ref"},
     "progress/reviews.csv": {"review_id", "question", "status", "learned_date", "last_review_date", "mastery_level", "due_date", "evidence_ref"},
@@ -346,6 +346,10 @@ class Records:
             self.error("coverage", "逐券与发行人清单不一致")
         if len(companies) != len({(r["chain"], r["code"]) for r in companies}):
             self.error("coverage", "同链公司重复")
+        for row in companies:
+            required_company = row["annual_scope"] == "八模块必修"
+            if row["annual_scope"] not in {"产业比较", "八模块必修"} or required_company != bool(re.fullmatch(r"M(0[1-9]|1[0-2])", row["delivery_month"])):
+                self.error(row["code"], "全年必修范围与验收月不一致")
         for group, required in ((companies, ("定位", "产品技术资源", "上下游", "竞争", "经营产能", "财务质量", "预测", "逻辑风险", "交付及答辩索引")),
                                 (bonds, ("条款及事件", "信用偿付", "估值比较", "结论与跟踪")),
                                 (issuers, ("主业与同业", "三年及最新一期财务", "债务与现金流", "条款与风险"))):
@@ -375,7 +379,7 @@ def table(headers, rows):
         return str(value if value is not None else "").replace("|", "\\|").replace("\r", " ").replace("\n", " / ") or "—"
     lines = ["| " + " | ".join(headers) + " |", "| " + " | ".join("---" for _ in headers) + " |"]
     lines.extend("| " + " | ".join(cell(v) for v in row) + " |" for row in rows)
-    return "\n".join(lines)
+    return "\n".join(lines).replace("[年度执行表](execution.md)", "[年度执行表](plans/execution.md)")
 
 
 def git_state(root):
@@ -423,8 +427,8 @@ def render_context(records):
         eligible = [row for row in rows if row["eligibility"] == "合格"]
         overview.append([label, str(sum(row["status"] == "已完成" for row in eligible)), str(len(eligible)), str(len(rows) - len(eligible))])
     for chain in ("半导体", "有色"):
-        focus = [row for row in r.rows.get("research/coverage/companies.csv", []) if row["chain"] == chain and row["priority"] == "重点"]
-        overview.append([chain + "重点", str(sum(row["status"] == "已完成" for row in focus)), str(len(focus)), "—"])
+        focus = [row for row in r.rows.get("research/coverage/companies.csv", []) if row["chain"] == chain and row["annual_scope"] == "八模块必修"]
+        overview.append([chain + "年度八模块必修", str(sum(row["status"] == "已完成" for row in focus)), str(len(focus)), "—"])
     lines[-2:] = ["## 覆盖率台账", "", table(["范围", "已完成", "合格或重点", "资格待核"], overview),
                   "", "完整未完成清单与快照依据见 research/coverage/ 三表及 README。", "", "## 最近已确认完成", ""]
     completed = sorted(
@@ -450,9 +454,10 @@ def render_context(records):
     lines.append(table(["公司", "行业", "债券代码", "到期日", "债券状态", "筛选日", "资格", "来源", "说明"], [[x.get(k, "") for k in ("company_name", "industry", "bond_code", "maturity_date", "bond_status", "eligibility_as_of", "eligibility_status", "source_ref", "notes")] for x in universe]) if universe else "尚未登记研究对象。")
     lines.extend(["", "## 总计划（包含月度表，原文）", "", r.texts.get("plans/master_plan.md", "").strip(), "", "## 导出时的核验提示", ""])
     lines.extend([f"- {x}" for x in r.warnings] or ["结构校验通过。结构正确不代表公司事实、市场价格或投资判断已获得外部核验。"])
+    lines.extend(["", "## 年度执行排程", "", r.texts.get("plans/execution.md", "").strip()])
     lines.extend(["", "## 来源文件与校验摘要", "", table(["路径", "SHA-256"], [[rel, r.hashes[rel]] for rel in SOURCES if rel in r.hashes]), "", "更新流程：先确认实际反馈与原始证据 → 修改对应源文件 → validate → export-context → 审阅差异 → 在已确认的私有仓库提交。此工具只导出文件，不提交或推送，也不会自动同步至另一应用。", ""])
     lines.extend(["## 原始资料索引（全文）", "", r.texts.get("docs/source_index.md", "").strip(), ""])
-    return "\n".join(lines)
+    return "\n".join(lines).replace("[年度执行表](execution.md)", "[年度执行表](plans/execution.md)")
 
 
 def parse_day(value):
